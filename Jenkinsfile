@@ -15,11 +15,13 @@ pipeline {
         stage('build & sonar') {
             steps {
                 withCredentials([string(credentialsId: 'SONAR_TOKEN', variable: 'SONAR_TOKEN')]) {
-                    sh 'mvn clean verify sonar:sonar \
+                     sh '''
+                        mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                         -Dsonar.projectKey=devsecops-demo \
                         -Dsonar.host.url="http://${SONAR_IP}:9000" \
                         -Dsonar.token="${SONAR_TOKEN}" \
-                        -Dsonar.qualitygate.wait=true'
+                        -Dsonar.qualitygate.wait=true
+                        '''
                 }
 
             }
