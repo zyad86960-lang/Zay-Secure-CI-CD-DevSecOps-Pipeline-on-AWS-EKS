@@ -71,15 +71,15 @@ pipeline {
              steps {
                  sh '''#!/bin/bash -l
                     aws eks update-kubeconfig \
-                    --region ap-south-1 \
-                    --name cwvj-devsecops-eks \
+                    --region us-east-1 \
+                    --name zay-devsecops-eks \
                     --kubeconfig /home/jenkins/.kube/config
 
-                    kubectl create ns cwvj-devsecops
+                    kubectl create ns zay-devsecops
                     kubectl apply -f deploy-svc.yaml
 
-                    kubectl rollout status -n cwvj-devsecops deployment/cwvj-devsecops-demo --timeout=60s || {
-                    kubectl rollout undo -n cwvj-devsecops deployment/cwvj-devsecops-demo || true
+                    kubectl rollout status -n zay-devsecops deployment/zay-devsecops-demo --timeout=60s || {
+                    kubectl rollout undo -n zay-devsecops deployment/zay-devsecops-demo || true
                     exit 1
                     }
                     '''
