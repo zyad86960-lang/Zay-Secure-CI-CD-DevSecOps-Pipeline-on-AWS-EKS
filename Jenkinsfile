@@ -2,7 +2,9 @@ pipeline {
     agent {label 'docker-maven-trivy'}
     environment {
         SONAR_IP = '172.31.3.3'
-    }
+        ECR_REG = '851904647738.dkr.ecr.us-east-1.amazonaws.com'
+        IMAGE_REPO = '$ECR_REG/zay-devsecops-demo'
+    }   
     tools {
         maven 'maven3'
     }
@@ -24,6 +26,16 @@ pipeline {
                         '''
                 }
 
+            }
+        }
+        stage('Ecr-login') {
+            steps {
+                sh 'aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${ECR_REG}'
+            }
+        }
+        stage('image build') {
+            steps {
+                sh 'export DOCKER_BUILDKIT=0 && docker build --platform linux/amd64 -t "$IMAGE_REPO:$BUILD_NUMBER" -t "$IMAGE_REPO:latest" .'
             }
         }
     }
