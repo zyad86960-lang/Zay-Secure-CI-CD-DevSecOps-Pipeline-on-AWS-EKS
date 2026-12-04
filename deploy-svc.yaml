@@ -1,0 +1,52 @@
+# file: k8s/zay-devsecops-demo-deploy.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zay-devsecops-demo
+  namespace: zay-devsecops
+  labels:
+    app: zay-devsecops-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: zay-devsecops-demo
+  template:
+    metadata:
+      labels:
+        app: zay-devsecops-demo
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: zay-devsecops-demo
+      containers:
+        - name: zay-devsecops-demo
+          image: 851904647738.dkr.ecr.us-east-1.amazonaws.com/zay-devsecops-demo:latest
+          ports:
+            - containerPort: 8080
+
+            
+---
+
+# file: k8s/zay-devsecops-demo-svc.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: zay-devsecops-demo-svc
+  namespace: zay-devsecops
+  labels:
+    app: zay-devsecops-demo
+spec:
+  type: NodePort
+  selector:
+    app: zay-devsecops-demo
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP
+      nodePort: 31000
+
