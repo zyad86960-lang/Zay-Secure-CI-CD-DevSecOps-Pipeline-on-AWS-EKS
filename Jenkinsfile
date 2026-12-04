@@ -13,7 +13,7 @@ pipeline {
             steps {
                 withCredentials([string(credentialsId: 'SONAR_TOKEN', variable: 'SONAR_TOKEN')]) {
                     sh 'mvn clean verify sonar:sonar \
-                        -Dsonar.projectKey=ZAY-DEVSECOPS-DEMO \
+                        -Dsonar.projectKey=devsecops-demo \
                         -Dsonar.host.url="http://${SONAR_IP}:9000" \
                         -Dsonar.token="${SONAR_TOKEN}" \
                         -Dsonar.qualitygate.wait=true'
