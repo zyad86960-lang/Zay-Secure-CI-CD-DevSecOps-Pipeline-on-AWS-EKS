@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.cloudwithvarjosh</groupId>
-  <artifactId>cwvj-devsecops-demo</artifactId>
+  <artifactId>zay-devsecops-demo</artifactId>
   <version>1.0.0-SNAPSHOT</version>
   <name>CVWJ DevSecOps Demo</name>
 
