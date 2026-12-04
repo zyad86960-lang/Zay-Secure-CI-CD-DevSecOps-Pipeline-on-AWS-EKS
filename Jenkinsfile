@@ -3,6 +3,9 @@ pipeline {
     environment {
         SONAR_IP = '172.31.3.3'
     }
+    tools {
+        maven 'maven3'
+    }
     stages {
         stage('Trivy FS Scan') {
             steps {
