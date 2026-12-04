@@ -3,7 +3,7 @@ pipeline {
     environment {
         SONAR_IP = '172.31.3.3'
         ECR_REG = '851904647738.dkr.ecr.us-east-1.amazonaws.com'
-        IMAGE_REPO = "851904647738.dkr.ecr.us-east-1.amazonaws.com/zay-devsecops-demo"
+        IMAGE_REPO = "${ECR_REG}/zay-devsecops-demo"
     }   
     tools {
         maven 'maven3'
@@ -35,8 +35,8 @@ pipeline {
         }
         stage('image build') {
             steps {
-                sh 'export DOCKER_BUILDKIT=0 && docker build --platform linux/amd64 -t "$IMAGE_REPO:$BUILD_NUMBER" -t "$IMAGE_REPO:latest" .'
-            }
+            sh 'export DOCKER_BUILDKIT=0 && docker build --platform linux/amd64 -t "$IMAGE_REPO:$BUILD_NUMBER" -t "$IMAGE_REPO:latest" .'          
+          }
         }
     }
 
