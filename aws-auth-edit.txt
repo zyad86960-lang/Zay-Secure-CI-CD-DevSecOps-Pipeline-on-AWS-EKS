@@ -1,0 +1,5 @@
+mapRoles: |
+  - rolearn: arn:aws:iam::851904647738:role/jenkins-agent-role
+    username: jenkins-agent-role
+    groups:
+      - system:authenticated

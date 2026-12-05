@@ -28,7 +28,7 @@ managedNodeGroups:
 
     ssh:
       allow: true
-      publicKeyPath: C:\Users\zyad\.ssh\iti.pub
+      publicKeyName: iti # your EC2 key pair name
 
     iam:
       withAddonPolicies:
@@ -44,4 +44,3 @@ managedNodeGroups:
     tags:
       node-type: public-worker
       managed-by: eksctl
-
